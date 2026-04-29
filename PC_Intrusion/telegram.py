@@ -17,9 +17,14 @@ if not TOKEN or not CHAT_ID:
 
 bot = telebot.TeleBot(TOKEN)
 
-try:
+try:    
     ser = serial.Serial('COM3' , 9600, timeout = 1)
+
+    time.sleep(2)
+    ser.write(b'S')
+    
     print("\nSYSTEM ACTIVATED! ")
+
 except:
     print("\nERR: Check COM port! ")
 
