@@ -3,6 +3,8 @@
 
 #define THRESHOLD 400
 
+bool silentMode = false;
+
 
 void ini_ADC()
 {
