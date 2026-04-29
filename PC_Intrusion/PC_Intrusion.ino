@@ -31,12 +31,24 @@ void setup()
 
 void loop()
 {
+
+  if (Serial.available() > 0) {
+    char c = Serial.read();
+    if(c == 'S') silentMode = true;
+    if (c == 'A') silentMode = false;
+  }
+  
   uint16_t ldr_value = read_ADC(0);
   if(ldr_value < THRESHOLD)
   {
     PORTB |= (1 << PORTB0);
     Serial.println("TAMPERING DETECTED !");
 
+  if(!silentMode){
+        PORTB |= (1 << PORTB0);
+    }
+    
+    
     for(volatile long i = 0; i<100000 ; i++);
 
     PORTB &= ~(1 << PORTB0);
