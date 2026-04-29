@@ -41,7 +41,7 @@ void loop()
   uint16_t ldr_value = read_ADC(0);
   if(ldr_value < THRESHOLD)
   {
-    PORTB |= (1 << PORTB0);
+
     Serial.println("TAMPERING DETECTED !");
 
   if(!silentMode){
